@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dawit Fikadu</title>
+<meta name="description" content="Dawit Fikadu Tullu — Telecommunications Engineer and Website &amp; SaaS Developer. Microwave transmission, RAN deployment, IP & fiber networks. Nokia · Ericsson · Huawei · ZTE.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230a1220'/><path d='M16 26V12M11 26l5-14 5 14' stroke='%2333e1a8' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/><path d='M10 9a8 8 0 0 1 12 0M7 6a12 12 0 0 1 18 0' stroke='%2333e1a8' stroke-width='2' fill='none' stroke-linecap='round'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#070d18; --bg2:#0b1424; --card:#0f1a2e; --line:#1c2a44;
+    --text:#e7eefb; --muted:#8fa0bd; --dim:#5c6d8c;
+    --signal:#33e1a8; --signal-soft:rgba(51,225,168,.14);
+    --amber:#ffb547; --sky:#5aa9ff;
+    --radius:18px;
+    --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+    --sans:"Space Grotesk",system-ui,-apple-system,Segoe UI,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  .wrap{width:min(1120px,100% - 32px);margin-inline:auto}
+  .mono{font-family:var(--mono)}
+
+  /* ---------- status bar ---------- */
+  .status{position:sticky;top:0;z-index:50;background:rgba(7,13,24,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .status .wrap{display:flex;align-items:center;gap:20px;height:56px}
+  .logo{font-weight:700;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+  .logo .dot{width:9px;height:9px;border-radius:50%;background:var(--signal);box-shadow:0 0 0 0 var(--signal);animation:ping 2s infinite}
+  @keyframes ping{0%{box-shadow:0 0 0 0 rgba(51,225,168,.6)}100%{box-shadow:0 0 0 12px rgba(51,225,168,0)}}
+  .link-stat{font-family:var(--mono);font-size:12px;color:var(--muted);display:flex;gap:16px}
+  .link-stat b{color:var(--signal);font-weight:600}
+  nav{margin-left:auto;display:flex;gap:4px}
+  nav a{font-size:14px;color:var(--muted);padding:6px 12px;border-radius:999px;transition:.2s}
+  nav a:hover{color:var(--text);background:var(--card)}
+  @media (max-width:860px){.link-stat{display:none}}
+  @media (max-width:620px){nav a:not(.cta){display:none}}
+  nav a.cta{color:var(--bg);background:var(--signal);font-weight:600}
+  nav a.cta:hover{background:#5bf0bf;color:var(--bg)}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;min-height:calc(100vh - 56px);display:flex;align-items:center;padding:60px 0 80px;overflow:hidden}
+  #waves{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+  .hero .wrap{position:relative;display:grid;grid-template-columns:1.25fr .9fr;gap:48px;align-items:center}
+  .eyebrow{font-family:var(--mono);font-size:13px;color:var(--signal);letter-spacing:.08em;text-transform:uppercase;display:inline-flex;align-items:center;gap:10px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:rgba(15,26,46,.7)}
+  h1{font-size:clamp(44px,7.4vw,92px);line-height:.98;letter-spacing:-.045em;font-weight:700;margin:22px 0 18px}
+  h1 .last{color:transparent;-webkit-text-stroke:1.5px var(--text)}
+  .role{font-size:clamp(18px,2.2vw,24px);color:var(--muted);max-width:560px}
+  .role .typed{color:var(--text);border-right:2px solid var(--signal);padding-right:3px;white-space:nowrap}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:999px;font-weight:600;font-size:15px;transition:transform .2s,background .2s,border-color .2s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn.primary{background:var(--signal);color:#04120c}
+  .btn.ghost{border:1px solid var(--line);background:rgba(15,26,46,.6)}
+  .btn.ghost:hover{border-color:var(--signal)}
+  .btn svg{width:18px;height:18px}
+
+  .tower{position:relative;justify-self:center;width:min(360px,80vw);aspect-ratio:1}
+  .tower .ring{position:absolute;inset:0;border-radius:50%;border:1.5px solid var(--signal);opacity:0;animation:emit 4s cubic-bezier(.2,.6,.3,1) infinite}
+  .tower .ring:nth-child(2){animation-delay:1.33s}
+  .tower .ring:nth-child(3){animation-delay:2.66s}
+  @keyframes emit{0%{transform:scale(.55);opacity:.9}100%{transform:scale(1.35);opacity:0}}
+  .tower .photo{position:absolute;inset:18%;border-radius:50%;overflow:hidden;border:3px solid var(--signal);box-shadow:0 0 0 10px rgba(51,225,168,.08),0 30px 80px -20px rgba(51,225,168,.45)}
+  .tower .photo img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;filter:saturate(1.05) contrast(1.03)}
+  .tower .tag{position:absolute;font-family:var(--mono);font-size:12px;padding:6px 10px;border-radius:10px;background:var(--card);border:1px solid var(--line);white-space:nowrap;animation:float 6s ease-in-out infinite}
+  .tower .tag b{color:var(--signal)}
+  .tower .t1{top:6%;right:-4%}
+  .tower .t2{bottom:12%;left:-10%;animation-delay:-2s}
+  .tower .t3{bottom:-2%;right:4%;animation-delay:-4s}
+  @keyframes float{50%{transform:translateY(-8px)}}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:minmax(0,1fr);text-align:left}
+    .role .typed{display:inline-block;white-space:normal}
+    .tower .t1{right:0}
+    .tower{order:-1;width:min(280px,72vw)}
+    .tower .t2{left:-4%}
+  }
+
+  /* ---------- stats ---------- */
+  .stats{border-block:1px solid var(--line);background:var(--bg2)}
+  .stats .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+  .stat{padding:30px 20px;border-left:1px solid var(--line)}
+  .stat:first-child{border-left:0}
+  .stat .num{font-size:clamp(32px,4vw,48px);font-weight:700;letter-spacing:-.03em;line-height:1}
+  .stat .num span{color:var(--signal)}
+  .stat .lbl{color:var(--muted);font-size:14px;margin-top:8px}
+  @media (max-width:720px){.stats .wrap{grid-template-columns:1fr 1fr}.stat:nth-child(3){border-left:0}.stat:nth-child(n+3){border-top:1px solid var(--line)}}
+
+  /* ---------- sections ---------- */
+  section{padding:110px 0}
+  .sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:48px;flex-wrap:wrap}
+  .sec-num{font-family:var(--mono);color:var(--signal);font-size:14px}
+  h2{font-size:clamp(32px,4.5vw,52px);letter-spacing:-.035em;line-height:1.05}
+  .sec-head p{color:var(--muted);flex-basis:100%;max-width:620px}
+
+  /* about */
+  .about{display:grid;grid-template-columns:1.3fr 1fr;gap:40px}
+  .about .lead{font-size:clamp(19px,2vw,23px);line-height:1.55;color:#cfd9ec}
+  .about .lead em{font-style:normal;color:var(--signal)}
+  .interest-list{display:grid;gap:12px}
+  .interest{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--card);transition:border-color .25s,transform .25s}
+  .interest:hover{border-color:var(--signal);transform:translateX(4px)}
+  .interest .ic{flex:none;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:var(--signal-soft);color:var(--signal)}
+  .interest .ic svg{width:20px;height:20px}
+  .interest h4{font-size:16px}
+  .interest p{font-size:14px;color:var(--muted)}
+  @media (max-width:860px){.about{grid-template-columns:1fr}}
+
+  /* ---------- link path (experience) ---------- */
+  .path{position:relative;padding-left:46px}
+  .path::before{content:"";position:absolute;left:14px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--signal),var(--sky) 60%,var(--line))}
+  .path .packet{position:absolute;left:10px;width:10px;height:10px;border-radius:50%;background:var(--signal);box-shadow:0 0 16px var(--signal);animation:travel 5s linear infinite}
+  @keyframes travel{0%{top:0;opacity:0}8%{opacity:1}92%{opacity:1}100%{top:100%;opacity:0}}
+  .hop{position:relative;margin-bottom:28px}
+  .hop:last-child{margin-bottom:0}
+  .hop .node{position:absolute;left:-46px;top:22px;width:30px;height:30px;border-radius:50%;background:var(--bg);border:2px solid var(--signal);display:grid;place-items:center}
+  .hop .node::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--signal)}
+  .hop.past .node{border-color:var(--sky)}
+  .hop.past .node::after{background:var(--sky)}
+  .hop-card{border:1px solid var(--line);border-radius:var(--radius);background:var(--card);padding:26px 28px;transition:border-color .3s}
+  .hop-card:hover{border-color:#2d4166}
+  .hop-top{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+  .hop-id{font-family:var(--mono);font-size:12px;color:var(--dim);letter-spacing:.06em}
+  .hop-date{font-family:var(--mono);font-size:13px;color:var(--muted);padding:4px 10px;border-radius:999px;border:1px solid var(--line)}
+  .hop-date.live{color:var(--signal);border-color:rgba(51,225,168,.4);background:var(--signal-soft)}
+  .hop h3{font-size:clamp(20px,2.4vw,24px);letter-spacing:-.02em;margin-top:6px}
+  .hop .co{color:var(--muted);font-size:15px;margin-bottom:14px}
+  .hop .co b{color:var(--text);font-weight:600}
+  .hop ul{list-style:none;display:grid;gap:9px}
+  .hop li{position:relative;padding-left:20px;color:#c3cee3;font-size:15px}
+  .hop li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:2px;background:var(--signal)}
+  .hop li b{color:var(--text);font-weight:600}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .chip{font-family:var(--mono);font-size:12px;padding:5px 10px;border-radius:8px;background:var(--bg2);border:1px solid var(--line);color:var(--muted)}
+
+  /* ---------- skills spectrum ---------- */
+  .spectrum{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .band{border:1px solid var(--line);border-radius:var(--radius);background:var(--card);padding:24px;position:relative;overflow:hidden}
+  .band::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--c,var(--signal))}
+  .band .freq{font-family:var(--mono);font-size:12px;color:var(--c,var(--signal));letter-spacing:.06em}
+  .band h3{font-size:20px;margin:6px 0 14px;letter-spacing:-.01em}
+  .band .chips{margin-top:0}
+  .band .chip{color:#c7d2e6}
+  .band.wide{grid-column:span 2}
+  @media (max-width:900px){.spectrum{grid-template-columns:1fr 1fr}.band.wide{grid-column:span 2}}
+  @media (max-width:600px){.spectrum{grid-template-columns:1fr}.band.wide{grid-column:auto}}
+
+  .vendors{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+  .vendor{border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center;background:var(--bg2);font-weight:700;font-size:20px;letter-spacing:-.01em;transition:.25s}
+  .vendor small{display:block;font-family:var(--mono);font-weight:400;font-size:11px;color:var(--muted);margin-top:4px;letter-spacing:.02em}
+  .vendor:hover{border-color:var(--signal);transform:translateY(-3px)}
+  @media (max-width:600px){.vendors{grid-template-columns:1fr 1fr}}
+
+  /* signal bars for languages */
+  .lang{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px dashed var(--line)}
+  .lang:first-of-type{border-top:0}
+  .lang span{color:var(--muted);font-size:14px}
+  .bars{display:flex;align-items:flex-end;gap:3px;height:20px}
+  .bars i{width:5px;border-radius:2px;background:var(--line)}
+  .bars i:nth-child(1){height:25%}.bars i:nth-child(2){height:45%}.bars i:nth-child(3){height:65%}.bars i:nth-child(4){height:82%}.bars i:nth-child(5){height:100%}
+  .bars i.on{background:var(--signal)}
+
+  /* ---------- education + certs ---------- */
+  .two{display:grid;grid-template-columns:1.2fr 1fr;gap:16px}
+  @media (max-width:860px){.two{grid-template-columns:1fr}}
+  .panel{border:1px solid var(--line);border-radius:var(--radius);background:var(--card);padding:28px}
+  .panel .kicker{font-family:var(--mono);font-size:12px;color:var(--signal);letter-spacing:.08em;text-transform:uppercase}
+  .panel h3{font-size:24px;letter-spacing:-.02em;margin:8px 0 4px}
+  .panel .meta{color:var(--muted);font-size:14px;font-family:var(--mono)}
+  .thesis{margin:20px 0;padding:16px 18px;border-radius:12px;background:var(--bg2);border-left:3px solid var(--amber)}
+  .thesis small{font-family:var(--mono);color:var(--amber);font-size:11px;letter-spacing:.08em}
+  .thesis p{font-weight:600}
+  .courses{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .course{font-size:14px;color:#c3cee3;padding:12px;border-radius:10px;border:1px solid var(--line)}
+  .course b{display:block;color:var(--text);font-size:14px;margin-bottom:2px}
+  @media (max-width:520px){.courses{grid-template-columns:1fr}}
+  .cert{display:flex;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+  .cert:first-of-type{border-top:0;padding-top:16px}
+  .cert .ic{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:rgba(255,181,71,.12);color:var(--amber)}
+  .cert .ic svg{width:18px;height:18px}
+  .cert b{display:block}
+  .cert span{color:var(--muted);font-size:14px}
+
+  /* ---------- quotes ---------- */
+  .quotes{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media (max-width:800px){.quotes{grid-template-columns:1fr}}
+  blockquote{position:relative;border:1px solid var(--line);border-radius:var(--radius);padding:34px 30px 28px;background:linear-gradient(160deg,var(--card),var(--bg2))}
+  blockquote::before{content:"\201C";position:absolute;top:-8px;left:22px;font-size:90px;line-height:1;color:var(--signal);font-family:Georgia,serif;opacity:.9}
+  blockquote p{font-size:18px;line-height:1.55;color:#d9e2f2}
+  blockquote p mark{background:none;color:var(--signal);font-weight:600}
+  blockquote footer{margin-top:20px;display:flex;align-items:center;gap:12px}
+  blockquote footer .av{width:40px;height:40px;border-radius:50%;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center;font-weight:700;color:var(--signal);font-size:14px}
+  blockquote footer b{display:block;font-size:15px}
+  blockquote footer span{color:var(--muted);font-size:13px}
+
+  /* ---------- contact ---------- */
+  .contact{position:relative;border:1px solid var(--line);border-radius:28px;padding:clamp(32px,6vw,72px);overflow:hidden;background:radial-gradient(120% 140% at 100% 0%,rgba(51,225,168,.16),transparent 55%),var(--card)}
+  .contact h2{font-size:clamp(34px,5.5vw,64px);max-width:760px}
+  .contact h2 span{color:var(--signal)}
+  .contact p{color:var(--muted);margin:16px 0 34px;max-width:560px;font-size:17px}
+  .contact-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .c-item{display:flex;flex-direction:column;gap:6px;padding:18px;border-radius:14px;border:1px solid var(--line);background:rgba(7,13,24,.5);transition:.25s;min-width:0}
+  .c-item:hover{border-color:var(--signal);transform:translateY(-3px)}
+  .c-item small{font-family:var(--mono);font-size:11px;color:var(--signal);letter-spacing:.08em;text-transform:uppercase}
+  .c-item span{font-weight:600;overflow-wrap:anywhere;font-size:15px}
+  @media (max-width:900px){.contact-grid{grid-template-columns:1fr 1fr}}
+  @media (max-width:480px){.contact-grid{grid-template-columns:1fr}}
+
+  footer.site{padding:40px 0 50px;color:var(--dim);font-size:13px;font-family:var(--mono)}
+  footer.site .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+
+  /* ---------- why me ---------- */
+  .term{border:1px solid var(--line);border-radius:var(--radius);background:#050a13;overflow:hidden;margin-bottom:16px;box-shadow:0 30px 80px -40px rgba(51,225,168,.35)}
+  .term-bar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--bg2)}
+  .term-bar i{width:11px;height:11px;border-radius:50%;background:#ff5f57}
+  .term-bar i:nth-child(2){background:#febc2e}.term-bar i:nth-child(3){background:#28c840}
+  .term-bar span{margin-left:10px;font-family:var(--mono);font-size:12px;color:var(--dim)}
+  .term pre{font-family:var(--mono);font-size:clamp(12.5px,1.5vw,15px);line-height:1.75;padding:22px 24px;white-space:pre-wrap;color:#c3cee3;min-height:300px}
+  .term .p{color:var(--signal)} .term .k{color:var(--sky)} .term .v{color:var(--amber)} .term .c{color:var(--dim)}
+  .term .cur{display:inline-block;width:9px;height:1.1em;background:var(--signal);vertical-align:-3px;animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .reasons{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media (max-width:900px){.reasons{grid-template-columns:1fr 1fr}}
+  @media (max-width:600px){.reasons{grid-template-columns:1fr}}
+  .reason{position:relative;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);padding:26px 24px 24px;transition:border-color .3s,transform .3s}
+  .reason:hover{border-color:var(--signal);transform:translateY(-4px)}
+  .reason .n{position:absolute;top:18px;right:20px;font-family:var(--mono);font-size:12px;color:var(--dim)}
+  .reason .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--signal-soft);color:var(--signal);margin-bottom:16px}
+  .reason .ic svg{width:22px;height:22px}
+  .reason h3{font-size:19px;letter-spacing:-.015em;line-height:1.3;margin-bottom:8px}
+  .reason p{color:var(--muted);font-size:15px}
+  .reason .proof{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-family:var(--mono);font-size:12px;color:var(--signal)}
+  .reason.hl{background:linear-gradient(150deg,rgba(51,225,168,.14),var(--card) 60%);border-color:rgba(51,225,168,.45)}
+  .hire-strip{margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:22px 26px;border-radius:var(--radius);border:1px solid var(--line);background:var(--bg2)}
+  .hire-strip p{font-size:clamp(17px,2vw,21px);font-weight:600;letter-spacing:-.01em}
+  .hire-strip p span{color:var(--signal)}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .reveal{opacity:1;transform:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<header class="status">
+  <div class="wrap">
+    <a href="#top" class="logo"><span class="dot"></span>Dawit Fikadu</a>
+    <div class="link-stat"><span>LINK <b>UP</b></span><span>RSL <b id="rsl">-41 dBm</b></span><span>LOC <b>Addis Ababa</b></span></div>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#why">Why me</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="https://www.linkedin.com/in/dawit-fikadu-926a08224" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="#contact" class="cta">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <canvas id="waves" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div>
+        <span class="eyebrow"><span class="dot" style="width:7px;height:7px;border-radius:50%;background:var(--signal)"></span>Telecom Engineer · Web &amp; SaaS Developer</span>
+        <h1>Dawit<br><span class="last">Fikadu</span></h1>
+        <p class="role">I build the networks that carry the internet, and the software that runs on it: <span class="typed" id="typed">microwave links</span></p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#contact">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z" opacity="0"/><path d="M22 6l-10 7L2 6"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>
+            Get in touch
+          </a>
+          <a class="btn ghost" href="#experience">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+            Trace the link
+          </a>
+          <a class="btn ghost" href="https://www.linkedin.com/in/dawit-fikadu-926a08224" target="_blank" rel="noopener" style="color:#5aa9ff">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+            LinkedIn · 12K+
+          </a>
+        </div>
+      </div>
+      <div class="tower">
+        <span class="ring"></span><span class="ring"></span><span class="ring"></span>
+        <div class="photo"><img src="photo.jpg" alt="Portrait of Dawit Fikadu"></div>
+        <div class="tag t1"><b>●</b> 2G / 3G / 4G LTE</div>
+        <div class="tag t2">MW <b>2+0 · 3+0 · 4+0</b></div>
+        <div class="tag t3">Web · <b>SaaS</b> · 5G</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="wrap">
+      <div class="stat reveal"><div class="num"><span data-count="4">0</span>+</div><div class="lbl">Years in the field</div></div>
+      <div class="stat reveal"><div class="num"><span data-count="4">0</span></div><div class="lbl">Vendors: Nokia, Ericsson, Huawei, ZTE</div></div>
+      <div class="stat reveal"><div class="num"><span data-count="2">0</span></div><div class="lbl">Crafts: networks &amp; software</div></div>
+      <a class="stat reveal" href="https://www.linkedin.com/in/dawit-fikadu-926a08224" target="_blank" rel="noopener" title="View LinkedIn profile"><div class="num"><span data-count="12">0</span>K+</div><div class="lbl">LinkedIn followers ↗</div></a>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="sec-num">01 /</span><h2>About me</h2></div>
+      <div class="about">
+        <div class="reveal">
+          <p class="lead">I'm a telecommunications engineer with a BSc in Electrical &amp; Computer Engineering and <em>four-plus years</em> of hands-on work deploying, integrating and keeping mobile networks alive across Ethiopia.</p>
+          <p class="lead" style="margin-top:18px;color:var(--muted);font-size:18px">From aligning microwave dishes on a tower to leading teams through site acceptance, I work across <em>multi-vendor environments</em>: microwave transmission, IP networking, fiber optics, RAN integration and troubleshooting. Next, I want to pursue an MSc in Telecommunication Engineering and help build smarter, more reliable communication infrastructure.</p>
+          <p class="lead" style="margin-top:18px;color:var(--muted);font-size:18px">Away from the tower, I'm a <em>website &amp; SaaS developer</em>. I design and build modern websites, web apps and software-as-a-service products with React and Python, and I write the automation scripts that make network work faster.</p>
+        </div>
+        <div class="interest-list reveal">
+          <div class="interest"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M2 9a15 15 0 0 1 20 0"/><circle cx="12" cy="19.5" r="1"/></svg></div><div><h4>5G / 6G networks</h4><p>Next-generation radio access and transport</p></div></div>
+          <div class="interest"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4"/></svg></div><div><h4>AI-driven telecom</h4><p>Machine learning for network operations</p></div></div>
+          <div class="interest"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v4M12 11.5 6.5 17M12 11.5l5.5 5.5"/></svg></div><div><h4>Intelligent networks</h4><p>Self-optimising, resilient infrastructure</p></div></div>
+          <div class="interest"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M8 14l-2 2 2 2M16 14l2 2-2 2"/></svg></div><div><h4>Websites &amp; SaaS</h4><p>Modern web apps and software products</p></div></div>
+          <div class="interest"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l3-8 6 16 3-8h4"/></svg></div><div><h4>Advanced communication systems</h4><p>Modulation, transmission and signal processing</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY ME -->
+  <section id="why" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="sec-num">02 /</span><h2>Why choose me</h2><p>Six reasons, each backed by real work. Short version: I'm a tech person through and through, from radio frequencies to React components.</p></div>
+
+      <div class="term reveal" aria-label="Terminal summary of Dawit's profile">
+        <div class="term-bar"><i></i><i></i><i></i><span>dawit@addis-ababa: ~</span></div>
+        <pre id="term"></pre>
+      </div>
+
+      <div class="reasons">
+          <div class="reason hl reveal"><span class="n">01</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6 2 12l6 6M16 6l6 6-6 6M14 4l-4 16"/></svg></div><h3>Hardware <em style="font-style:normal;color:var(--signal)">and</em> software in one person</h3><p>I can climb the tower, align the microwave link, then write the Python script or web app that automates and monitors it. Most engineers can only do one of those.</p><div class="proof">▸ Telecom field engineer + web &amp; SaaS developer</div></div>
+          <div class="reason  reveal"><span class="n">02</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div><h3>Productive from day one on any vendor</h3><p>I have hands-on experience with Nokia, Ericsson, Huawei and ZTE equipment, so whatever is on your sites, I won't need months of ramp-up.</p><div class="proof">▸ 4 vendors · BTS · UBT · OTN · Small Cells</div></div>
+          <div class="reason  reveal"><span class="n">03</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div><h3>I keep networks up and SLAs green</h3><p>As first-line maintenance engineer I kept Nokia microwave links in 2+0, 3+0 and 4+0 configurations running, and consistently hit strict SLA and MTTR targets in tough field conditions.</p><div class="proof">▸ SLA ✓ · MTTR ✓ · RSL tuning · alarm clearing</div></div>
+          <div class="reason  reveal"><span class="n">04</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/></svg></div><h3>Sites that pass acceptance the first time</h3><p>I manage PAT, TSSR, LOS surveys and RPAT, and I prepared the documentation that secured official Safaricom client sign-offs.</p><div class="proof">▸ 100% network design compliance</div></div>
+          <div class="reason  reveal"><span class="n">05</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="3.5"/><path d="M2.5 21a6.5 6.5 0 0 1 13 0M17 3.5a3.5 3.5 0 0 1 0 7M19 14a6 6 0 0 1 3 7"/></svg></div><h3>A lead who delivers milestones</h3><p>As Senior Implementation Engineer I direct cross-functional teams and subcontractors through end-to-end 2G/3G/4G LTE rollouts on tight schedules.</p><div class="proof">▸ Team lead · subcontractor management</div></div>
+          <div class="reason  reveal"><span class="n">06</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M8.2 13 7 22l5-3 5 3-1.2-9"/></svg></div><h3>Safe, certified and proven</h3><p>Certified for work at heights and in risk and electrical safety. I enforce zero-harm field operations, and my department head ranked me in the top 10% of students.</p><div class="proof">▸ Gravity certified · HIRA · First aid · Top 10%</div></div>
+      </div>
+
+      <div class="hire-strip reveal">
+        <p>Need someone who understands <span>both the network and the code</span>? Let's talk.</p>
+        <a class="btn primary" href="#contact">Hire Dawit →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience" style="background:var(--bg2);border-block:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="sec-num">03 /</span><h2>The link path</h2><p>Every hop in my career, from the first BTS I commissioned to leading implementation today. Newest first.</p></div>
+
+      <div class="path">
+        <span class="packet" aria-hidden="true"></span>
+
+        <article class="hop reveal">
+          <span class="node"></span>
+          <div class="hop-card">
+            <div class="hop-top"><span class="hop-id">HOP 04 · CURRENT SITE</span><span class="hop-date live">● May 2025 — Present</span></div>
+            <h3>Senior Telecom Implementation Engineer</h3>
+            <p class="co"><b>FTG Ethiopia PLC</b> · Addis Ababa</p>
+            <ul>
+              <li><b>Multi-vendor leadership:</b> I direct end-to-end installation, commissioning and integration of 2G/3G/4G LTE Nokia BTS.</li>
+              <li><b>Project oversight:</b> I manage site acceptance (PAT), TSSR and line-of-sight (LOS) surveys to keep sites 100% compliant with network design.</li>
+              <li><b>Team supervision:</b> I lead cross-functional teams and subcontractors to hit tight project milestones.</li>
+            </ul>
+            <div class="chips"><span class="chip">Nokia BTS</span><span class="chip">LTE</span><span class="chip">PAT</span><span class="chip">TSSR</span><span class="chip">LOS Survey</span><span class="chip">Team Lead</span></div>
+          </div>
+        </article>
+
+        <article class="hop past reveal">
+          <span class="node"></span>
+          <div class="hop-card">
+            <div class="hop-top"><span class="hop-id">HOP 03</span><span class="hop-date">May 2024 — May 2025</span></div>
+            <h3>First Line Telecom Maintenance Engineer</h3>
+            <p class="co"><b>ACME Network Service PLC</b> · Butajira</p>
+            <ul>
+              <li><b>Reliability &amp; SLA:</b> I maintained Nokia UBT microwave links (2+0, 3+0, 4+0) end to end and consistently met strict SLA and MTTR targets in tough field conditions.</li>
+              <li><b>Microwave &amp; radio:</b> MW link assembly, physical alignment, parameter configuration, RSL tuning and complex alarm troubleshooting.</li>
+              <li><b>Nokia hardware:</b> UBT, RRH, ASIB, ABIA and router units, from operating principles to site-level maintenance.</li>
+              <li><b>Telecom power:</b> diesel generators, ATS grid-to-DG synchronisation, rectifiers, battery banks and AC/DC distribution.</li>
+            </ul>
+            <div class="chips"><span class="chip">Nokia UBT</span><span class="chip">RSL Tuning</span><span class="chip">SLA / MTTR</span><span class="chip">DG &amp; ATS</span><span class="chip">Rectifiers</span></div>
+          </div>
+        </article>
+
+        <article class="hop past reveal">
+          <span class="node"></span>
+          <div class="hop-card">
+            <div class="hop-top"><span class="hop-id">HOP 02</span><span class="hop-date">Apr 2023 — Apr 2024</span></div>
+            <h3>Telecom Project Contractor · Quality Supervisor</h3>
+            <p class="co"><b>Glow Networks Ethiopia PLC</b> · Addis Ababa</p>
+            <ul>
+              <li><b>Deployment &amp; transmission:</b> I installed and configured Huawei OTN, indoor small cells for dense urban coverage, and high-capacity microwave equipment.</li>
+              <li><b>Acceptance &amp; QA:</b> I ran on-site and remote acceptance, cleared snags and prepared the documentation that secured official Safaricom sign-offs.</li>
+              <li><b>Coordination:</b> I supported the project manager, trained teams on quality standards and reported progress to client supervisors.</li>
+              <li><b>Health &amp; safety:</b> I ran daily on-site risk assessments to keep field operations at zero harm.</li>
+            </ul>
+            <div class="chips"><span class="chip">Huawei OTN</span><span class="chip">Small Cells</span><span class="chip">Microwave</span><span class="chip">Safaricom</span><span class="chip">QA / OHS</span></div>
+          </div>
+        </article>
+
+        <article class="hop past reveal">
+          <span class="node"></span>
+          <div class="hop-card">
+            <div class="hop-top"><span class="hop-id">HOP 01 · FIRST LINK</span><span class="hop-date">Jun 2022 — Apr 2023</span></div>
+            <h3>Junior Telecom Engineer</h3>
+            <p class="co"><b>Tesla Services Limited</b> · Addis Ababa</p>
+            <ul>
+              <li><b>Nokia BTS &amp; radio:</b> end-to-end installation, commissioning and integration of 2G/3G/4G LTE BTS for the Safaricom network expansion.</li>
+              <li><b>Microwave alignment:</b> I assembled, installed, configured and aligned Nokia MW links in 2+0, 3+0 and 4+0 configurations.</li>
+              <li><b>Quality assurance:</b> I took sites through the full deployment cycle, from hardware setup to final RPAT sign-off.</li>
+            </ul>
+            <div class="chips"><span class="chip">Nokia BTS</span><span class="chip">MW Alignment</span><span class="chip">RPAT</span><span class="chip">Safaricom</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="sec-num">04 /</span><h2>Skill spectrum</h2><p>The full stack of a field engineer, from the tower top to the power room to the code that automates it.</p></div>
+
+      <div class="spectrum">
+        <div class="band wide reveal">
+          <div class="freq">BAND A · RADIO &amp; TRANSMISSION</div>
+          <h3>Network engineering</h3>
+          <div class="chips"><span class="chip">2G / 3G / 4G LTE BTS</span><span class="chip">Microwave transmission</span><span class="chip">MW alignment &amp; RSL tuning</span><span class="chip">IP networking</span><span class="chip">Fiber optics</span><span class="chip">Optical Transport (OTN)</span><span class="chip">Small cells</span><span class="chip">Network integration</span><span class="chip">Alarm troubleshooting</span><span class="chip">Drive testing</span></div>
+          <div class="vendors">
+            <div class="vendor">Nokia<small>BTS · UBT · RRH</small></div>
+            <div class="vendor">Huawei<small>OTN · Small Cell</small></div>
+            <div class="vendor">Ericsson<small>Multi-vendor</small></div>
+            <div class="vendor">ZTE<small>Multi-vendor</small></div>
+          </div>
+        </div>
+        <div class="band reveal" style="--c:var(--sky)">
+          <div class="freq">BAND B · SOFTWARE</div>
+          <h3>Websites &amp; SaaS</h3>
+          <div class="chips"><span class="chip">Website development</span><span class="chip">SaaS products</span><span class="chip">Web apps</span><span class="chip">React</span><span class="chip">Python</span><span class="chip">Java</span><span class="chip">C++</span><span class="chip">Automation scripts</span></div>
+        </div>
+        <div class="band reveal" style="--c:var(--amber)">
+          <div class="freq">BAND C · POWER</div>
+          <h3>Power &amp; energy</h3>
+          <div class="chips"><span class="chip">Diesel generators</span><span class="chip">ATS synchronisation</span><span class="chip">Rectifiers</span><span class="chip">Battery banks</span><span class="chip">AC/DC distribution</span></div>
+        </div>
+        <div class="band reveal" style="--c:#b48cff">
+          <div class="freq">BAND D · TOOLS</div>
+          <h3>Field tools</h3>
+          <div class="chips"><span class="chip">TEMS Investigation</span><span class="chip">Cisco DNA</span><span class="chip">Nokia Field Tool</span><span class="chip">Driving licence (Cat. B)</span></div>
+        </div>
+        <div class="band reveal" style="--c:#ff7a9c">
+          <div class="freq">BAND E · LANGUAGES</div>
+          <h3>Signal strength</h3>
+          <div class="lang"><div><b>Amharic</b><br><span>Mother tongue</span></div><div class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
+          <div class="lang"><div><b>English</b><br><span>C1 · Proficient</span></div><div class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="sec-num">05 /</span><h2>Education &amp; certifications</h2></div>
+      <div class="two">
+        <div class="panel reveal">
+          <div class="kicker">2016 — 2021</div>
+          <h3>BSc, Electrical &amp; Computer Engineering</h3>
+          <div class="meta">Mizan Tepi University · Ethiopia</div>
+          <div class="thesis"><small>THESIS</small><p>Microcontroller-Based Drum Level Control System</p></div>
+          <div class="courses">
+            <div class="course"><b>Telecom &amp; signal processing</b>Modulation, transmission, noise, digital filters</div>
+            <div class="course"><b>Control &amp; robotics</b>State-space, neuro-fuzzy, PLCs, PID</div>
+            <div class="course"><b>Embedded systems</b>Microcontrollers, C/assembly, OOP</div>
+            <div class="course"><b>Power electronics</b>Converters, inverters, motor drives</div>
+          </div>
+        </div>
+        <div class="panel reveal">
+          <div class="kicker">Certified · Gravity, 2026</div>
+          <h3>Safety in the field</h3>
+          <div class="cert"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v6M8 8h8l-1 14H9z"/></svg></div><div><b>Working at heights</b><span>Gravity fall arrest &amp; rope rigging</span></div></div>
+          <div class="cert"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 21h20z"/><path d="M12 9v5M12 17.5v.5"/></svg></div><div><b>Risk management</b><span>HIRA: hazard identification &amp; risk assessment</span></div></div>
+          <div class="cert"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div><div><b>Technical safety</b><span>Basic electrical safety &amp; first aid</span></div></div>
+          <div class="cert"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></svg></div><div><b>Leadership</b><span>Cafeteria committee member, 2018 — 2021</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RECOMMENDATIONS -->
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="sec-num">06 /</span><h2>What others say</h2></div>
+      <div class="quotes">
+        <blockquote class="reveal">
+          <p>Dawit distinguished himself by submitting an exceptionally well-crafted and engaging senior project. Based on his academic performance, technical rigor, and writing abilities, I would rank him among <mark>the top 10% of students</mark> I have taught.</p>
+          <footer><div class="av">TT</div><div><b>Mr. Temesgen Taye</b><span>Head of Department, Electrical &amp; Computer Engineering</span></div></footer>
+        </blockquote>
+        <blockquote class="reveal">
+          <p>I strongly recommend Dawit Fikadu for further postgraduate studies or professional duties at your institute. <mark>I am confident he will make significant contributions</mark> to your program.</p>
+          <footer><div class="av">TK</div><div><b>Mr. Teferi Teka</b><span>Lecturer &amp; Final-Year Thesis Advisor</span></div></footer>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" style="padding-top:0">
+    <div class="wrap">
+      <div class="contact reveal">
+        <span class="sec-num">07 / OPEN CHANNEL</span>
+        <h2 style="margin-top:12px">Let's establish a <span>link.</span></h2>
+        <p>Open to telecom engineering roles, network projects, website &amp; SaaS builds, and MSc opportunities in Telecommunication Engineering. My channel is always open.</p>
+        <div class="contact-grid">
+          <a class="c-item" href="mailto:dawitfikadu29@gmail.com"><small>Email</small><span>dawitfikadu29@gmail.com</span></a>
+          <a class="c-item" href="tel:+251922915476"><small>Phone</small><span>+251 922 915 476</span></a>
+          <a class="c-item" href="https://www.linkedin.com/in/dawit-fikadu-926a08224" target="_blank" rel="noopener"><small>LinkedIn</small><span>dawit-fikadu ↗</span></a>
+          <a class="c-item" href="https://github.com/Daweya" target="_blank" rel="noopener"><small>GitHub</small><span>@Daweya ↗</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap"><span>© <span id="yr"></span> Dawit Fikadu Tullu</span><span>Addis Ababa, Ethiopia · Signal strong ▂▄▆█</span></div>
+</footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  /* typed role */
+  var words = ['microwave links','modern websites','4G LTE base stations','SaaS products','optical transport','web apps in React','the road to 5G & 6G'];
+  var el = document.getElementById('typed');
+  if(!reduce){
+    var wi=0, ci=words[0].length, del=true;
+    (function tick(){
+      var w = words[wi];
+      ci += del ? -1 : 1;
+      el.textContent = w.slice(0,ci);
+      var t = del ? 35 : 70;
+      if(!del && ci===w.length){ del=true; t=1800; }
+      else if(del && ci===0){ del=false; wi=(wi+1)%words.length; t=300; }
+      setTimeout(tick,t);
+    })();
+  }
+
+  /* fluctuating RSL */
+  var rsl = document.getElementById('rsl');
+  if(!reduce) setInterval(function(){ rsl.textContent = '-' + (39 + Math.floor(Math.random()*5)) + ' dBm'; }, 1500);
+
+  /* reveal + counters */
+  function count(n){
+    var target = +n.dataset.count, s = null;
+    function step(ts){ s = s || ts; var p = Math.min((ts-s)/1200,1); n.textContent = Math.round(target*(1-Math.pow(1-p,3))); if(p<1) requestAnimationFrame(step); }
+    requestAnimationFrame(step);
+  }
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(!e.isIntersecting) return;
+      e.target.classList.add('in');
+      e.target.querySelectorAll('[data-count]').forEach(function(n){ reduce ? n.textContent=n.dataset.count : count(n); });
+      io.unobserve(e.target);
+    });
+  },{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(function(n){ io.observe(n); });
+
+
+  /* terminal */
+  var T = [
+    ['p','$ '],['','whoami\n'],
+    ['','dawit_fikadu  '],['c','# telecom engineer + web & SaaS developer\n\n'],
+    ['p','$ '],['','cat skills.json\n'],
+    ['','{\n  '],['k','"radio"'],['',':     '],['v','["2G/3G/4G LTE", "Microwave", "OTN", "Small Cells"]'],['',',\n  '],
+    ['k','"vendors"'],['',':   '],['v','["Nokia", "Ericsson", "Huawei", "ZTE"]'],['',',\n  '],
+    ['k','"code"'],['',':      '],['v','["Python", "React", "Java", "C++"]'],['',',\n  '],
+    ['k','"builds"'],['',':    '],['v','["Websites", "SaaS products", "Automation"]'],['',',\n  '],
+    ['k','"next"'],['',':      '],['v','["5G", "6G", "AI-driven networks"]'],['','\n}\n\n'],
+    ['p','$ '],['','ping dawit --hire\n'],
+    ['','64 bytes from dawit: status='],['p','AVAILABLE'],['',' response=fast ✔\n']
+  ];
+  var term = document.getElementById('term');
+  function esc(x){ return x.replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+  function renderTerm(chars){
+    var out='', left=chars;
+    for(var i=0;i<T.length && left>0;i++){
+      var seg=T[i][1].slice(0,left); left-=seg.length;
+      out += T[i][0] ? '<span class="'+T[i][0]+'">'+esc(seg)+'</span>' : esc(seg);
+    }
+    term.innerHTML = out + '<span class="cur"></span>';
+  }
+  var total = T.reduce(function(a,b){return a+b[1].length;},0);
+  if(reduce){ renderTerm(total); }
+  else {
+    renderTerm(0);
+    var started=false;
+    new IntersectionObserver(function(es,o){
+      if(!es[0].isIntersecting || started) return; started=true; o.disconnect();
+      var n=0; (function step(){ n+=3; renderTerm(n); if(n<total) setTimeout(step,14); })();
+    },{threshold:.3}).observe(term);
+  }
+
+  /* hero signal waves */
+  var c = document.getElementById('waves'), ctx = c.getContext('2d'), W, H, mx = .5, my = .5;
+  function size(){ var r = devicePixelRatio||1; W = c.offsetWidth; H = c.offsetHeight; c.width = W*r; c.height = H*r; ctx.setTransform(r,0,0,r,0,0); }
+  size(); addEventListener('resize', size);
+  addEventListener('pointermove', function(e){ mx = e.clientX/innerWidth; my = e.clientY/innerHeight; });
+  var lines = [
+    {a:26, f:.008, s:.9,  col:'51,225,168', o:.55, y:.62},
+    {a:18, f:.013, s:-1.3,col:'90,169,255', o:.35, y:.68},
+    {a:34, f:.005, s:.5,  col:'51,225,168', o:.18, y:.74},
+    {a:12, f:.02,  s:1.8, col:'255,181,71', o:.18, y:.80}
+  ];
+  function draw(t){
+    ctx.clearRect(0,0,W,H);
+    lines.forEach(function(L){
+      ctx.beginPath();
+      for(var x=0;x<=W;x+=4){
+        var amp = L.a*(0.6 + my*0.9);
+        var y = H*L.y + Math.sin(x*L.f + t*0.001*L.s + mx*4)*amp + Math.sin(x*L.f*2.3 - t*0.0007)*amp*0.25;
+        x ? ctx.lineTo(x,y) : ctx.moveTo(x,y);
+      }
+      ctx.strokeStyle = 'rgba('+L.col+','+L.o+')'; ctx.lineWidth = 1.6; ctx.stroke();
+    });
+    // grid dots
+    ctx.fillStyle = 'rgba(143,160,189,.12)';
+    for(var gx=20; gx<W; gx+=40) for(var gy=20; gy<H*0.55; gy+=40) ctx.fillRect(gx,gy,1.5,1.5);
+    if(!reduce) requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>
